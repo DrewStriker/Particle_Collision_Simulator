@@ -1,0 +1,114 @@
+==============================================================================
+
+Unity Generated Folders (Nunca versionar)
+
+==============================================================================
+
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+MemoryCaptures e gravações de Profiler
+
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+Asset Meta Data gerado automaticamente pelo Asset Store
+
+/[Aa]ssets/[Aa]ssetStoreTools*
+
+Pastas de cache e pacotes locais temporários
+
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+==============================================================================
+
+Arquivos de Projeto e Build
+
+==============================================================================
+
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+Builds Android / iOS / Desktop
+
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+Crash reports gerados pelo Unity
+
+sysinfo.txt
+
+==============================================================================
+
+Visual Studio, Rider, VS Code e IDEs
+
+==============================================================================
+
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+==============================================================================
+
+Sistema Operacional (Windows / macOS / Linux)
+
+==============================================================================
+
+Windows
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+macOS
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+Linux
+
+*~
+
+==============================================================================
+
+IMPORTANTE: O que MANTER versionado no repositório Unity
+
+==============================================================================
+
+- /Assets/ (e todos os arquivos .meta dentro de Assets!)
+
+- /Packages/manifest.json e /Packages/packages-lock.json
+
+- /ProjectSettings/ (exceto arquivos temporários locais, se houver)

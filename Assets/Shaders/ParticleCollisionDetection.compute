@@ -1,0 +1,49 @@
+#pragma kernel DetectCollisions
+
+struct GpuParticleData
+{
+    float2 position;
+    float2 velocity;
+    float radius;
+    float mass;
+};
+
+StructuredBuffer<GpuParticleData> _Particles;
+StructuredBuffer<int> _NeighborStart;
+StructuredBuffer<int> _NeighborCount;
+StructuredBuffer<int> _CandidateNeighbors;
+RWStructuredBuffer<int> _CollisionFlags;
+
+uint _ParticleCount;
+
+[numthreads(256, 1, 1)]
+void DetectCollisions(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ParticleCount)
+        return;
+
+    GpuParticleData pA = _Particles[i];
+    int startIdx = _NeighborStart[i];
+    int count = _NeighborCount[i];
+
+    for (int offset = 0; offset < count; offset++)
+    {
+        uint candidateSlot = (uint) (startIdx + offset);
+        int j = _CandidateNeighbors[candidateSlot];
+
+        if (j < 0 || (uint) j >= _ParticleCount || (uint) j <= i)
+        {
+            _CollisionFlags[candidateSlot] = 0;
+            continue;
+        }
+
+        GpuParticleData pB = _Particles[j];
+        float2 delta = pB.position - pA.position;
+        float minDist = pA.radius + pB.radius;
+        float minDistSq = minDist * minDist;
+        float distSq = dot(delta, delta);
+
+        _CollisionFlags[candidateSlot] = (distSq <= minDistSq) ? 1 : 0;
+    }
+}
